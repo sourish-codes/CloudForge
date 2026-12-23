@@ -1,0 +1,35 @@
+{
+  "python_version": "Python 3.14.0",
+  "measured_at": "2026-12-23T22:41:35.6557415+05:30",
+  "runtime": "docker",
+  "test_suite": {
+    "source": "Windows PowerShell run with CLOUDFORGE_DOCKER_TEST=1",
+    "failed": 0,
+    "passed": 17,
+    "elapsed_seconds": 50.789
+  },
+  "engine_version": "29.10.2",
+  "load_test": {
+    "service": "storefront",
+    "requests": 100,
+    "concurrency": 4,
+    "success": 100,
+    "failed": 0,
+    "seconds": 0.16,
+    "throughput_rps": 626.7,
+    "p50_ms": 3.99,
+    "p95_ms": 13.563,
+    "distribution": {
+      "storefront-4af88c3807": 50,
+      "storefront-916b38acb3": 50
+    },
+    "measured_at": 1798045895.5397708
+  },
+  "final_regression": {
+    "passed": 17,
+    "failed": 0,
+    "elapsed_seconds": 47.812,
+    "docker_enabled": true,
+    "verified_after_ui_update": true
+  }
+}

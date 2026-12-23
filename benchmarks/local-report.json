@@ -1,0 +1,122 @@
+{
+  "scope": "Local process runtime; bundled HTTP demo, not production or Docker.",
+  "platform": "Windows",
+  "python": "3.14.0",
+  "method": "Six alternated runs; 20 warmup requests per run, 120 measured requests with 8 clients. Local machine only.",
+  "runs": [
+    {
+      "replicas": 1,
+      "service": "benchmark",
+      "requests": 120,
+      "concurrency": 8,
+      "success": 120,
+      "failed": 0,
+      "seconds": 0.527,
+      "throughput_rps": 227.9,
+      "p50_ms": 2.665,
+      "p95_ms": 11.156,
+      "distribution": {
+        "benchmark-bcc65cbbf4": 120
+      },
+      "measured_at": 1798039429.6937408
+    },
+    {
+      "replicas": 3,
+      "service": "benchmark",
+      "requests": 120,
+      "concurrency": 8,
+      "success": 120,
+      "failed": 0,
+      "seconds": 0.049,
+      "throughput_rps": 2433.72,
+      "p50_ms": 2.993,
+      "p95_ms": 4.387,
+      "distribution": {
+        "benchmark-c2db5c17b9": 40,
+        "benchmark-dd0a59b1ee": 40,
+        "benchmark-bcc65cbbf4": 40
+      },
+      "measured_at": 1798039430.8573058
+    },
+    {
+      "replicas": 3,
+      "service": "benchmark",
+      "requests": 120,
+      "concurrency": 8,
+      "success": 120,
+      "failed": 0,
+      "seconds": 0.058,
+      "throughput_rps": 2057.04,
+      "p50_ms": 2.649,
+      "p95_ms": 3.801,
+      "distribution": {
+        "benchmark-bcc65cbbf4": 40,
+        "benchmark-c2db5c17b9": 40,
+        "benchmark-dd0a59b1ee": 40
+      },
+      "measured_at": 1798039430.9690566
+    },
+    {
+      "replicas": 1,
+      "service": "benchmark",
+      "requests": 120,
+      "concurrency": 8,
+      "success": 120,
+      "failed": 0,
+      "seconds": 0.526,
+      "throughput_rps": 228.27,
+      "p50_ms": 2.371,
+      "p95_ms": 14.271,
+      "distribution": {
+        "benchmark-bcc65cbbf4": 120
+      },
+      "measured_at": 1798039431.5534658
+    },
+    {
+      "replicas": 1,
+      "service": "benchmark",
+      "requests": 120,
+      "concurrency": 8,
+      "success": 120,
+      "failed": 0,
+      "seconds": 0.539,
+      "throughput_rps": 222.44,
+      "p50_ms": 2.802,
+      "p95_ms": 14.532,
+      "distribution": {
+        "benchmark-bcc65cbbf4": 120
+      },
+      "measured_at": 1798039432.1440203
+    },
+    {
+      "replicas": 3,
+      "service": "benchmark",
+      "requests": 120,
+      "concurrency": 8,
+      "success": 120,
+      "failed": 0,
+      "seconds": 0.053,
+      "throughput_rps": 2281.13,
+      "p50_ms": 3.233,
+      "p95_ms": 5.006,
+      "distribution": {
+        "benchmark-bcc65cbbf4": 40,
+        "benchmark-11a49bf7ae": 40,
+        "benchmark-0acde68b64": 40
+      },
+      "measured_at": 1798039433.281275
+    }
+  ],
+  "recovery": {
+    "ready_after": 3,
+    "failed_replica": "benchmark-bcc65cbbf4",
+    "fallback_succeeded": true,
+    "reconcile_and_request_ms": 1545.54
+  },
+  "autoscale": {
+    "starting_replicas": 3,
+    "ending_replicas": 4,
+    "measured_requests": 40,
+    "target_rps_per_replica": 1
+  }
+}
