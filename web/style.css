@@ -68,3 +68,33 @@ body[data-connection="loading"] .badge i,body[data-connection="loading"] .cluste
 .segment a:focus-visible{background:white}
 @media(max-width:700px){.segment{gap:5px}.segment a{padding-inline:4px}.loading-panel{min-height:240px}}
 @media(prefers-reduced-motion:reduce){.skeleton-line,.skeleton-area{animation:none!important}}
+
+/* Collapsible desktop sidebar */
+.sidebar nav button{display:flex;align-items:center;gap:11px;white-space:nowrap;min-width:0}
+.sidebar nav button svg,.sidebar-toggle svg{flex:0 0 18px;width:18px;height:18px}
+.sidebar .brand .logo{flex:none}
+.sidebar-label{white-space:nowrap}
+.sidebar-toggle{display:none}
+@media(min-width:701px){
+.workspace{grid-template-columns:240px minmax(0,1fr);transition:grid-template-columns 420ms var(--motion-ease)}
+.sidebar{overflow-x:hidden;overflow-y:auto}
+.sidebar nav,.sidebar .cluster-pill{flex-shrink:0}
+.sidebar-label,.sidebar .brand-sub,.sidebar .eyebrow,.sidebar .cluster-pill>div{transition:opacity 180ms ease 110ms,transform 220ms var(--motion-ease) 110ms}
+.sidebar .cluster-pill>div{white-space:nowrap;min-width:0}
+.sidebar-toggle{margin-top:auto;display:flex;align-items:center;gap:10px;text-align:left;width:100%;flex:0 0 auto;min-height:43px;border:1px solid var(--line);border-radius:9px;background:#f5f6f2;color:#646762;padding:10px 11px;white-space:nowrap;overflow:hidden;font-size:13px;font-weight:600;transition:background 180ms ease,color 180ms ease}
+.sidebar-toggle:hover,.sidebar-toggle:focus-visible{background:#eeefea;color:var(--ink)}
+.sidebar-toggle svg{transition:transform 420ms var(--motion-ease)}
+.sidebar-collapsed.workspace{grid-template-columns:76px minmax(0,1fr)}
+.sidebar-collapsed .sidebar{padding-inline:12px}
+.sidebar-collapsed .sidebar .brand{padding-left:12px}
+.sidebar-collapsed .sidebar-label,.sidebar-collapsed .sidebar .brand-sub,.sidebar-collapsed .sidebar .eyebrow,.sidebar-collapsed .cluster-pill>div{opacity:0;transform:translateX(-7px);transition-delay:0ms;pointer-events:none}
+.sidebar-collapsed .cluster-pill{justify-content:center;padding-inline:0;gap:0}
+.sidebar-collapsed .cluster-pill>div{width:0;overflow:hidden}
+.sidebar-collapsed .sidebar nav button,.sidebar-collapsed .sidebar-toggle{padding-inline:16px;overflow:hidden}
+.sidebar-collapsed .sidebar-toggle svg{transform:rotate(180deg)}
+.sidebar-resizing .sidebar nav.indicator-ready .nav-indicator{transition:none}
+}
+@media(min-width:701px) and (max-width:1050px){.workspace{grid-template-columns:195px minmax(0,1fr)}.sidebar-toggle{gap:7px;padding-inline:8px}.sidebar-toggle .sidebar-label{font-size:12px}}
+@media(min-width:701px) and (max-height:800px){.sidebar{padding-top:16px;padding-bottom:11px}.sidebar .cluster-pill{margin:18px 0 15px;padding-block:10px}.sidebar nav{gap:3px}.sidebar nav button{padding-top:9px;padding-bottom:9px;min-height:38px}.sidebar nav .eyebrow{margin:13px 0 4px;padding-top:12px}.sidebar-toggle{min-height:39px;padding-block:9px}}
+@media(max-width:700px){.sidebar nav button{gap:6px}.sidebar nav button svg{flex-basis:14px;width:14px;height:14px}}
+@media(prefers-reduced-motion:reduce){.workspace,.sidebar-label,.sidebar .brand-sub,.sidebar .eyebrow,.sidebar .cluster-pill>div,.sidebar-toggle,.sidebar-toggle svg{transition:none!important}}

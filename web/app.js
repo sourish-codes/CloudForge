@@ -7,6 +7,21 @@ const navRoot=$("nav"),indicator=document.createElement("span");indicator.classN
 function moveIndicator(){const active=navRoot.querySelector("button.active");if(!active)return;indicator.style.setProperty("--x",active.offsetLeft+"px");indicator.style.setProperty("--y",active.offsetTop+"px");indicator.style.width=active.offsetWidth+"px";indicator.style.height=active.offsetHeight+"px";if(!navRoot.classList.contains("indicator-ready")){requestAnimationFrame(()=>navRoot.classList.add("indicator-ready"))}}
 if(typeof ResizeObserver!=="undefined")new ResizeObserver(moveIndicator).observe(navRoot);
 window.addEventListener("resize",moveIndicator);
+const sidebarToggle=$("sidebar-toggle");
+let sidebarResizeTimer;
+sidebarToggle.addEventListener("click",()=>{
+    const body=document.body,collapsed=body.classList.toggle("sidebar-collapsed");
+    const label=collapsed?"Expand sidebar":"Collapse sidebar";
+    sidebarToggle.setAttribute("aria-expanded",String(!collapsed));
+    sidebarToggle.setAttribute("aria-label",label);
+    sidebarToggle.title=label;
+    sidebarToggle.querySelector(".sidebar-label").textContent=label;
+    body.classList.add("sidebar-resizing");
+    clearTimeout(sidebarResizeTimer);
+    moveIndicator();
+    sidebarResizeTimer=setTimeout(()=>{moveIndicator();body.classList.remove("sidebar-resizing")},reduceMotion.matches?0:460);
+});
+
 function offlineCard(){return '<section class="connection-card" role="status"><span class="connection-orb">◇</span><h2>'+(connection==="offline"?"Control plane disconnected":"Connecting to CloudForge")+'</h2><p>'+(connection==="offline"?"The local server is not responding. Start CloudForge again in VS Code, then reconnect.":"Waiting for the local control plane to respond.")+'</p><button class="button" data-action="reconnect">Retry connection</button></section>'}
 
 function fmt(v){return v==null?"—":Number(v).toFixed(2)+" ms"}
