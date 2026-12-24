@@ -1,5 +1,12 @@
 # CloudForge
 
+[![CI](https://github.com/sourish-codes/CloudForge/actions/workflows/ci.yml/badge.svg)](https://github.com/sourish-codes/CloudForge/actions/workflows/ci.yml)
+[![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![Docker](https://img.shields.io/badge/Docker-Supported-2496ED?logo=docker&logoColor=white)](docs/docker.md)
+[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+![Version](https://img.shields.io/badge/Version-1.1-blue)
+![Architecture](https://img.shields.io/badge/Architecture-Local--First-purple)
+
 **CloudForge** is an educational, local-first cloud infrastructure control plane by Sourish Saha. It implements real supervised HTTP replicas, not simulated infrastructure metrics.
 
 ## Run locally
@@ -62,9 +69,17 @@ The process benchmark uses separate temporary state, not your live workspace. Va
 | Median latency | 3.99 ms |
 | P95 latency | 13.56 ms |
 
-Measured on a Windows laptop using Docker Desktop's Linux engine 29.10.2; this is one bounded local demo benchmark, not a production capacity claim. See [Docker report](benchmarks/docker-report.json). Integration tests exercise real container deployment, balanced routing, version rollout, rollback and recovery. CI is configured, but remote workflow runs have not yet been verified.
+Measured on a Windows laptop using Docker Desktop's Linux engine 29.10.2; this is one bounded local demo benchmark, not a production capacity claim. See [Docker report](benchmarks/docker-report.json). Integration tests exercise real container deployment, balanced routing, version rollout, rollback and recovery. GitHub Actions CI has successfully completed its initial remote workflow run on 24 December 2026.
 
 ## Scope and roadmap
 CloudForge supports two real local runtimes for a bundled HTTP demonstration workload: supervised Python processes and restricted Docker containers. Process mode uses version labels; Docker mode uses separately tagged local images. Multi-node scheduling, Kubernetes integration, public cloud provisioning and production multi-tenant security are outside this edition. No paid cloud accounts are required or configured. Do not expose this unauthenticated development server publicly.
 
-Built by Sourish Saha | GitHub: [sourish-codes](https://github.com/sourish-codes).
+## License
+
+CloudForge is released under the [MIT License](LICENSE).
+
+Copyright (c) 2026 Sourish.
+
+| GitHub: [sourish-codes](https://github.com/sourish-codes).
+
+--- 
